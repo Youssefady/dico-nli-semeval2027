@@ -1,0 +1,84 @@
+[run] A_plain seed=13
+{"epoch": 1, "loss": 1.3343439326610094, "val_wf1": {"independent": 0.48744068125746676, "equivariant": 0.5865163864165899}, "minutes": 2.80655859708786}
+{"epoch": 2, "loss": 1.014645207443355, "val_wf1": {"independent": 0.6473726716384521, "equivariant": 0.6680422515797384}, "minutes": 5.656687525908152}
+{"epoch": 3, "loss": 0.6656218878464935, "val_wf1": {"independent": 0.6671355849039614, "equivariant": 0.6902655914413527}, "minutes": 8.508959341049195}
+{"epoch": 4, "loss": 0.4379663151677376, "val_wf1": {"independent": 0.7084375237463338, "equivariant": 0.7360046321482382}, "minutes": 11.230453097820282}
+{"epoch": 5, "loss": 0.31230694878800414, "val_wf1": {"independent": 0.7260514822413983, "equivariant": 0.7325480255411345}, "minutes": 14.032824035485586}
+[train] done in 14.4 min
+[run] A_plain seed=42
+{"epoch": 1, "loss": 1.3141100583253083, "val_wf1": {"independent": 0.4158968277952235, "equivariant": 0.41799494056137715}, "minutes": 2.8308397054672243}
+{"epoch": 2, "loss": 0.9619472078335138, "val_wf1": {"independent": 0.6043206211364299, "equivariant": 0.6487510651784112}, "minutes": 5.80444165468216}
+{"epoch": 3, "loss": 0.6719645489881068, "val_wf1": {"independent": 0.676666539641458, "equivariant": 0.7035097912551729}, "minutes": 8.685391728083292}
+{"epoch": 4, "loss": 0.4530746220254604, "val_wf1": {"independent": 0.7000634860127343, "equivariant": 0.72740132638545}, "minutes": 11.464475401242574}
+{"epoch": 5, "loss": 0.3301834372550617, "val_wf1": {"independent": 0.713491353921034, "equivariant": 0.7474701811907646}, "minutes": 14.114075020949047}
+[train] done in 14.5 min
+[run] A_plain seed=2027
+{"epoch": 1, "loss": 1.3216987130818543, "val_wf1": {"independent": 0.45579757831065654, "equivariant": 0.5338636396084286}, "minutes": 2.8612478772799173}
+{"epoch": 2, "loss": 0.991549563260726, "val_wf1": {"independent": 0.6487320376638163, "equivariant": 0.6643369307083485}, "minutes": 5.674182267983754}
+{"epoch": 3, "loss": 0.675956779791985, "val_wf1": {"independent": 0.6868926480261139, "equivariant": 0.7006696248394999}, "minutes": 8.494268079598745}
+{"epoch": 4, "loss": 0.43333963948635407, "val_wf1": {"independent": 0.7200556265452178, "equivariant": 0.7284166019858382}, "minutes": 11.39740248521169}
+{"epoch": 5, "loss": 0.2921227350325128, "val_wf1": {"independent": 0.7117880421130625, "equivariant": 0.7223734690698074}, "minutes": 14.026748589674632}
+[train] done in 14.4 min
+[run] B_pair seed=13
+{"epoch": 1, "loss": 1.3521965437747063, "val_wf1": {"independent": 0.4813276963627314, "equivariant": 0.5103770756434283}, "minutes": 2.3025237758954367}
+{"epoch": 2, "loss": 1.0450475945117625, "val_wf1": {"independent": 0.6290967921234938, "equivariant": 0.6680362031375272}, "minutes": 4.607757413387299}
+{"epoch": 3, "loss": 0.7565912924548412, "val_wf1": {"independent": 0.6896162227907314, "equivariant": 0.7072633694676622}, "minutes": 7.032817590236664}
+{"epoch": 4, "loss": 0.5340350858391599, "val_wf1": {"independent": 0.7044641768371153, "equivariant": 0.7285339249813445}, "minutes": 9.494919431209563}
+{"epoch": 5, "loss": 0.4134417927645622, "val_wf1": {"independent": 0.7303228606633938, "equivariant": 0.7237517307978256}, "minutes": 11.869725867112477}
+[train] done in 12.2 min
+[run] B_pair seed=42
+{"epoch": 1, "loss": 1.3679601562784074, "val_wf1": {"independent": 0.36781698295415116, "equivariant": 0.3880774702720255}, "minutes": 2.4328423659006755}
+{"epoch": 2, "loss": 1.105472947688813, "val_wf1": {"independent": 0.6136986402500936, "equivariant": 0.6349150114481618}, "minutes": 4.757395414511363}
+{"epoch": 3, "loss": 0.8346878467722142, "val_wf1": {"independent": 0.6771344461273802, "equivariant": 0.6938988356410537}, "minutes": 7.162722297509512}
+{"epoch": 4, "loss": 0.6305556024642701, "val_wf1": {"independent": 0.7079168438126182, "equivariant": 0.7112479242342339}, "minutes": 9.449096433321635}
+{"epoch": 5, "loss": 0.49441027134022814, "val_wf1": {"independent": 0.7037546129162127, "equivariant": 0.7224685936807397}, "minutes": 11.751334563891094}
+[train] done in 12.1 min
+[run] B_pair seed=2027
+{"epoch": 1, "loss": 1.372806523708587, "val_wf1": {"independent": 0.5281801458091127, "equivariant": 0.5559766789028052}, "minutes": 2.403192094961802}
+{"epoch": 2, "loss": 1.0625802544837302, "val_wf1": {"independent": 0.6374921525083862, "equivariant": 0.6401922291928686}, "minutes": 4.6974531809488935}
+{"epoch": 3, "loss": 0.8208114070461151, "val_wf1": {"independent": 0.6934792034283755, "equivariant": 0.7081649958876441}, "minutes": 7.106590104103089}
+{"epoch": 4, "loss": 0.6033303458639916, "val_wf1": {"independent": 0.7197178445271989, "equivariant": 0.7282593695755254}, "minutes": 9.465581039587656}
+{"epoch": 5, "loss": 0.4572997746315408, "val_wf1": {"independent": 0.7415113109895687, "equivariant": 0.7540756151179255}, "minutes": 11.892105221748352}
+[train] done in 12.3 min
+[run] C_pair_cons seed=13
+{"epoch": 1, "loss": 1.385210727123504, "val_wf1": {"independent": 0.38299789916746124, "equivariant": 0.4572950329907677}, "minutes": 2.433427405357361}
+{"epoch": 2, "loss": 1.2328183035901252, "val_wf1": {"independent": 0.6155091451021969, "equivariant": 0.6275360865428139}, "minutes": 4.951983094215393}
+{"epoch": 3, "loss": 0.9891771065427902, "val_wf1": {"independent": 0.6426351643647812, "equivariant": 0.6624157081230431}, "minutes": 7.350110137462616}
+{"epoch": 4, "loss": 0.7850574048909735, "val_wf1": {"independent": 0.6962050438527836, "equivariant": 0.7044471140883625}, "minutes": 9.81614167690277}
+{"epoch": 5, "loss": 0.6562639218061528, "val_wf1": {"independent": 0.6946928038490021, "equivariant": 0.7013122840600321}, "minutes": 12.25795511007309}
+[train] done in 12.6 min
+[run] C_pair_cons seed=42
+{"epoch": 1, "loss": 1.3905234818762922, "val_wf1": {"independent": 0.20574213480391967, "equivariant": 0.1889265324047933}, "minutes": 2.5463011701901754}
+{"epoch": 2, "loss": 1.263042338350986, "val_wf1": {"independent": 0.5388469098355576, "equivariant": 0.6188041011714314}, "minutes": 4.834830164909363}
+{"epoch": 3, "loss": 1.0661033791430452, "val_wf1": {"independent": 0.6236867568748563, "equivariant": 0.6392430466622844}, "minutes": 7.118140399456024}
+{"epoch": 4, "loss": 0.8534567869724111, "val_wf1": {"independent": 0.6709633926404205, "equivariant": 0.6725401555008674}, "minutes": 9.438266201814015}
+{"epoch": 5, "loss": 0.7118442508768528, "val_wf1": {"independent": 0.6659828955111912, "equivariant": 0.6793412919707504}, "minutes": 11.747507659594218}
+[train] done in 12.1 min
+[run] C_pair_cons seed=2027
+{"epoch": 1, "loss": 1.3985742165687236, "val_wf1": {"independent": 0.45196718407534026, "equivariant": 0.5312590198252716}, "minutes": 2.396361724535624}
+{"epoch": 2, "loss": 1.2310521716767169, "val_wf1": {"independent": 0.588348629082481, "equivariant": 0.6227089743805198}, "minutes": 4.748750571409861}
+{"epoch": 3, "loss": 1.0251885291109695, "val_wf1": {"independent": 0.6554159897640365, "equivariant": 0.6765445266367188}, "minutes": 7.055387775103251}
+{"epoch": 4, "loss": 0.8240235749077289, "val_wf1": {"independent": 0.6709600478760498, "equivariant": 0.6755832726292581}, "minutes": 9.39637495279312}
+{"epoch": 5, "loss": 0.7107908533925705, "val_wf1": {"independent": 0.6848201861973212, "equivariant": 0.698233082217625}, "minutes": 11.731358853975932}
+[train] done in 12.1 min
+[run] D_full seed=13
+{"epoch": 1, "loss": 1.3087099384754262, "val_wf1": {"independent": 0.589550413531628, "equivariant": 0.6000364340199833}, "minutes": 2.4642069697380067}
+{"epoch": 2, "loss": 1.0447489105640573, "val_wf1": {"independent": 0.6268102796651591, "equivariant": 0.6301354204720955}, "minutes": 4.801442114512126}
+{"epoch": 3, "loss": 0.8704044279900003, "val_wf1": {"independent": 0.6553602625419066, "equivariant": 0.6425498307513057}, "minutes": 7.249648384253184}
+{"epoch": 4, "loss": 0.7435743368052422, "val_wf1": {"independent": 0.6682025570759085, "equivariant": 0.6746584763321547}, "minutes": 9.582827631632487}
+{"epoch": 5, "loss": 0.658187284114513, "val_wf1": {"independent": 0.6714960890631421, "equivariant": 0.675952956462437}, "minutes": 11.888967597484589}
+[train] done in 12.3 min
+[run] D_full seed=42
+{"epoch": 1, "loss": 1.2938842113981857, "val_wf1": {"independent": 0.5532389688724433, "equivariant": 0.5550238438374151}, "minutes": 2.332045304775238}
+{"epoch": 2, "loss": 1.0241397441701685, "val_wf1": {"independent": 0.665671434356182, "equivariant": 0.6580934155288207}, "minutes": 4.746165831883748}
+{"epoch": 3, "loss": 0.8544005773803021, "val_wf1": {"independent": 0.6453533450563884, "equivariant": 0.6573546684659807}, "minutes": 7.191689332326253}
+{"epoch": 4, "loss": 0.7284914949472915, "val_wf1": {"independent": 0.6356597393909064, "equivariant": 0.6491922773815546}, "minutes": 9.457873570919038}
+{"epoch": 5, "loss": 0.6206173113685973, "val_wf1": {"independent": 0.6304181920409951, "equivariant": 0.6417555494740729}, "minutes": 11.839865521589916}
+[train] done in 12.2 min
+[run] D_full seed=2027
+{"epoch": 1, "loss": 1.3160267079130132, "val_wf1": {"independent": 0.5770267386922011, "equivariant": 0.5921614168778874}, "minutes": 2.3190096378326417}
+{"epoch": 2, "loss": 1.002969762112232, "val_wf1": {"independent": 0.6212631398792853, "equivariant": 0.6339089223210523}, "minutes": 4.676385927200317}
+{"epoch": 3, "loss": 0.8412219184510251, "val_wf1": {"independent": 0.6402721285113312, "equivariant": 0.6481462786528391}, "minutes": 7.079807444413503}
+{"epoch": 4, "loss": 0.7017241957339835, "val_wf1": {"independent": 0.6471338892170718, "equivariant": 0.655863511623246}, "minutes": 9.465698258082073}
+{"epoch": 5, "loss": 0.5886227561438337, "val_wf1": {"independent": 0.6341445265840735, "equivariant": 0.6560153179421904}, "minutes": 11.82447224855423}
+[train] done in 12.2 min
