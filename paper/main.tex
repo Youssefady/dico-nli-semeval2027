@@ -1,0 +1,149 @@
+\documentclass[11pt]{article}
+\usepackage[final]{acl}
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\IfFileExists{inconsolata.sty}{\usepackage{inconsolata}}{}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage{multirow}
+\input{generated/macros}
+
+\title{YF at SemEval-2027 Task 2: Reversal-Equivariant Cross-Encoders\\for Directional-Consistent Phrase-Level NLI}
+
+\author{Youssef Fady \\
+  NLP Course, Fall 2026 \\
+  Egypt}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+SemEval-2027 Task~2 (DiCo-NLI) asks systems to classify ordered phrase pairs as equivalence, forward entailment, backward entailment or another relation. Systems are scored on accuracy and also on whether the predictions for $(A,B)$ and $(B,A)$ respect the logical reversal of the label. We describe our English (Track~1) system, built on a single CPU with a RoBERTa-base cross-encoder. The core idea is \emph{reversal-equivariant decoding}: a label for $(A,B)$ and its reverse for $(B,A)$ are scored jointly, so the two directions can never contradict each other, and the rule needs only the instance itself. Combined with training on both directions of each source pair, our 3-seed ensemble reaches \BEquiwfEns{} weighted F1 and \BEquihcEns{} HardCons on the official development set. A TF-IDF baseline scores \TfidfWf{} / \TfidfHc{}, and a standard fine-tuned cross-encoder \AIndwf{} / \AIndhc{}. Controlled ablations over 8 variants and 3 seeds show that equivariant decoding is the most reliable component: it adds about 10 SoftCons and 6 HardCons points to every model at no training cost. Two further ideas that seemed natural, a symmetric-KL consistency loss and the fusion of lexical/WordNet features, \emph{hurt} performance, and we analyse why. We also document a structural artifact of the released data that we deliberately do not exploit.
+\end{abstract}
+
+\section{Introduction}
+Natural language inference (NLI) is usually evaluated one ordered pair at a time \citep{bowman2015large}. Entailment, however, is a directional relation with a clear algebra: if $A$ entails $B$ but not vice versa, then $B$ is entailed by $A$ in the reverse direction, and equivalence is symmetric. A model that is right about $(A,B)$ but contradicts itself on $(B,A)$ has not captured the relation, a weakness related to the ``reversal curse'' observed in large language models \citep{berglund2024reversal}. DiCo-NLI \citep{dico2027task} turns this into a shared task. It uses short phrases from PhrasIS \citep{lopezgazpio2024phrasis}, four labels, and three official scores: weighted F1 (W-F1); SoftCons, the share of reversible pairs whose two predictions are compatible; and HardCons, the share where both are correct.
+
+We participate in Track~1 (English) under a strict budget: one person, CPU-only compute. Our hypothesis is that the task's structure can be built into a standard pretrained cross-encoder cheaply, at training time and at decoding time, instead of relying on scale. The experiments confirm this for decoding and for pair training, but not for every training-side change we tried. Our contributions are:
+\begin{itemize}
+\item a \textbf{reversal-equivariant decoding} rule that guarantees SoftCons-compatible outputs for any pair whose model does not choose \texttt{NEGATIVE\_OTHER}, using only the input instance (Section~\ref{sec:decode});
+\item \textbf{pair training}, which feeds both directions of every source pair, and two further variants that turned out to be negative: a \textbf{consistency regulariser} and the \textbf{fusion} of directional lexical and WordNet \citep{miller1995wordnet} features (Section~\ref{sec:system});
+\item a controlled ablation over 8 system variants $\times$ 3 seeds, scored with the official scorer, which shows when consistency-oriented training helps and when it hurts, and an error analysis (Sections~\ref{sec:results}--\ref{sec:analysis});
+\item a fully reproducible, CPU-only pipeline. It includes a version-pinned route to a pretrained encoder that does not depend on the Hugging Face Hub (Section~\ref{sec:setup}).
+\end{itemize}
+
+\section{Background}
+\subsection{Task definition}
+Each instance is an ordered pair $(A,B)$ of short phrases with a label $y \in \{\textsc{eq}, \textsc{fe}, \textsc{be}, \textsc{neg}\}$, where \textsc{fe} means $A \Rightarrow B$, \textsc{be} means $B \Rightarrow A$, and \textsc{neg} groups every non-reversible PhrasIS relation (e.g.\ opposite, similar, unrelated). The reversal operator is $\mathrm{rev}(\textsc{eq})=\textsc{eq}$, $\mathrm{rev}(\textsc{fe})=\textsc{be}$, $\mathrm{rev}(\textsc{be})=\textsc{fe}$. A reversible source pair appears in both directions and is \emph{soft-consistent} if $\hat y_{BA}=\mathrm{rev}(\hat y_{AB})$ with $\hat y_{AB} \neq \textsc{neg}$. Two predicted \textsc{neg} labels therefore count as inconsistent in the official scorer.
+
+\subsection{Data}
+Track~1 provides 3{,}042 training and 660 development instances (1{,}760 and 383 source pairs). Labels are close to balanced: on train, 881 \textsc{fe}, 881 \textsc{be}, 802 \textsc{eq} and 478 \textsc{neg}. Phrases are very short, three tokens on average (e.g.\ \emph{Two ladies} / \emph{Two women}; \emph{short-range missiles} / \emph{Missiles}), and come from image captions and news headlines. The organisers split by source pair, so both directions of a pair are in the same split. The test set is released only during the evaluation phase.
+
+\subsection{Related work}
+Phrase-level inference with aligned chunks comes from interpretable STS \citep{lopezgazpio2017interpretable} and PhrasIS \citep{lopezgazpio2024phrasis}. The DiCo-NLI pilot \citep{apaolaza2026assessing} reports that fine-tuned encoders such as DeBERTa reach high item accuracy but remain imperfectly consistent. Logical consistency of neural NLI has been addressed with training-time regularisers derived from logic rules \citep{minervini2018adversarially,li2019logic}, consistency benchmarks \citep{jang2022becel}, and label-free self-consistency evaluation \citep{wu2025transitive}. Reverse training has been proposed against the reversal curse in LMs \citep{golovneva2024reverse}. Our regulariser is a direct instance of the symmetric-consistency losses of \citet{li2019logic}. To our knowledge, combining it with an exactly equivariant decoder has not been studied for phrase-level directional NLI. Annotation artifacts are a known risk in NLI datasets \citep{gururangan2018annotation}. We report one in Section~\ref{sec:limits}.
+
+\section{System Description}\label{sec:system}
+\paragraph{Encoder.} We use a cross-encoder: the input is \texttt{<s> A </s></s> B </s>}, and a linear layer on the \texttt{<s>} state outputs four logits. The encoder is RoBERTa-base \citep{liu2019roberta} (125M parameters), as distributed inside spaCy's \texttt{en\_core\_web\_trf}~3.8.0 pipeline \citep{honnibal2020spacy}. We convert it to a Hugging Face \citep{wolf2020transformers} model and check that the tokenizer ids are identical and the hidden states match within $6\times10^{-6}$. These weights are RoBERTa-base further trained by spaCy's authors on OntoNotes tagging, parsing and NER, so they are not identical to the original checkpoint. We chose this route because it is version-pinned and works without access to the Hugging Face Hub.
+
+\paragraph{Pair training (B).} The standard recipe (system A) treats every instance independently. Reversible items happen to occur in both directions, while \textsc{neg} items occur only once. System~B instead iterates over \emph{source pairs} and feeds both $(A,B,y)$ and $(B,A,\mathrm{rev}(y))$ in the same mini-batch, with a loss of $\tfrac12[\mathrm{CE}_{AB}+\mathrm{CE}_{BA}]$. For \textsc{neg} we assume $\mathrm{rev}(\textsc{neg})=\textsc{neg}$: if no reversible relation holds from $A$ to $B$, none holds from $B$ to $A$. This adds 478 reversed \textsc{neg} training items and balances the effective label distribution.
+
+\paragraph{Consistency regulariser (C).} Let $p=p(\cdot\mid A,B)$ and $q=P_{\mathrm{rev}}\,p(\cdot\mid B,A)$, where $P_{\mathrm{rev}}$ swaps the \textsc{fe}/\textsc{be} coordinates. We add $\lambda\cdot\tfrac12[\mathrm{KL}(p\Vert q)+\mathrm{KL}(q\Vert p)]$ with $\lambda=1$, which pushes the two directions to agree in distribution, not only in their argmax.
+
+\paragraph{Lexical/WordNet fusion (D).} Fine-tuned encoders can miss lexical-semantic asymmetries in phrases of two or three words, such as hypernymy (\emph{missiles}/\emph{short-range missiles}) or number and preposition mismatches (\emph{to hospital}/\emph{from hospital}). We compute 16 hand-designed features. Five directional ones are computed for both $(A,B)$ and $(B,A)$: the fraction of $A$'s content words covered by $B$, $A\subseteq B$, $A$ shorter than $B$, a WordNet hypernym of a word in $A$ appearing in $B$, and a WordNet synset match. Six symmetric ones complete the set: content-word Jaccard, exact match, antonymy, number mismatch, disjoint prepositions and length difference. The features are standardised on the training data, passed through a 64-unit GELU layer, and concatenated with the \texttt{<s>} representation. Because each directional feature has a mirrored copy, the feature vector of $(B,A)$ is a permutation of that of $(A,B)$.
+
+\paragraph{Reversal-equivariant decoding.}\label{sec:decode} Every system is also decoded in two ways. \emph{Independent} decoding takes $\arg\max_y p(y\mid A,B)$. \emph{Equivariant} decoding takes
+\begin{equation}
+\begin{split}
+\hat y_{AB}=\arg\max_{y}\;&\log p(y\mid A,B)\\
+&+\log p(\mathrm{rev}(y)\mid B,A).
+\end{split}
+\end{equation}
+It needs two forward passes per instance and no information about other test items. Because $\mathrm{rev}$ is an involution, the score that the rule gives $(B,A)$ for $\mathrm{rev}(y)$ equals the score it gives $(A,B)$ for $y$, so $\hat y_{BA}=\mathrm{rev}(\hat y_{AB})$ always holds (verified by a unit test). Soft inconsistency can then come only from a \textsc{neg} prediction on a reversible gold pair. HardCons becomes the share of pairs where one of the two predictions is correct, so a pair is no longer lost to a single noisy direction.
+
+\paragraph{Training details.} We use AdamW \citep{loshchilov2019decoupled} with learning rates of $3\cdot10^{-5}$ for the encoder and $10^{-3}$ for the head and feature MLP. Training uses batches of 16 units (instances for A; source pairs, i.e.\ 32 sequences, for B--D), 5 epochs, 10\% linear warm-up, weight decay 0.01, dropout 0.1, gradient clipping at 1.0 and a maximum length of 48 tokens. We select the epoch with the highest validation W-F1 (independent decoding for A, equivariant for B--D). The submitted system is chosen by the highest validation W-F1 of the seed ensemble (Table~\ref{tab:val}). This selects B with equivariant decoding (\BEquiValWfEns{}; the runner-up is A with equivariant decoding at \AEquiValWfEns{}). Its 3 seeds are ensembled by averaging probabilities.
+
+\section{Experimental Setup}\label{sec:setup}
+\paragraph{Splits.} We hold out 15\% of the training \emph{source pairs} (grouped by \texttt{pair\_id}, fixed seed) as an internal validation split for epoch selection. The official development set is never used for training or model selection and serves as our held-out evaluation set. The official test result comes from the CodaBench leaderboard.
+\paragraph{Metrics.} All numbers are computed with the organisers' official scorer (W-F1, SoftCons, HardCons). The scorer is called directly from our code, not re-implemented.
+\paragraph{Baselines.} (i) The majority class, as in the organisers' trial baselines. (ii) Logistic regression on character 2--4-gram TF-IDF vectors of $A$, $B$ and $A-B$, an asymmetric representation that can in principle learn direction. (iii) Logistic regression on our 16 lexical/WordNet features alone. The organisers publish no other official baseline.
+\paragraph{Variants and seeds.} Four training configurations (A--D) $\times$ two decoders give 8 variants. Each change is controlled, so a difference can be attributed to one component. Every configuration is trained with seeds 13, 42 and 2027, and we report the mean and standard deviation, plus the ensemble.
+\paragraph{Compute.} All experiments ran on 2 CPU cores with 8\,GB of RAM and no GPU. One run takes 12--15 minutes, and the full grid of 12 runs about 3 hours. Libraries: PyTorch, Transformers, scikit-learn \citep{pedregosa2011scikit}, NLTK and spaCy. Exact versions are pinned in the repository.
+
+\section{Results}\label{sec:results}
+\input{generated/tables}
+
+Table~\ref{tab:main} gives the main results on the official development set. Figure~\ref{fig:systems} summarises them, and Table~\ref{tab:val} gives the validation scores used for selection.
+
+\paragraph{Baselines.} The majority class scores \MajWf{} W-F1 and 0 consistency, because it always predicts the same directional label. TF-IDF reaches \TfidfWf{} W-F1 / \TfidfHc{} HardCons, and the lexical/WordNet features alone reach \LexWf{} / \LexHc{}. This shows that cheap directional cues already carry substantial signal.
+
+\paragraph{Fine-tuned encoder.} The plain cross-encoder (A, independent decoding) improves to \AIndwf{} W-F1, but only \AIndsc{}\% of its reversible pairs are soft-consistent. In \PlainIncPairs{} of \RevPairs{} dev pairs, the ensemble contradicts itself across directions.
+
+\paragraph{Effect of decoding.} Equivariant decoding improves every trained system on all three metrics. For A, W-F1 goes from \AIndwf{} to \AEquiwf{}, SoftCons from \AIndsc{} to \AEquisc{} and HardCons from \AIndhc{} to \AEquihc{}. For B, the gains are \BIndwf{}$\rightarrow$\BEquiwf{}, \BIndsc{}$\rightarrow$\BEquisc{} and \BIndhc{}$\rightarrow$\BEquihc{}. For A, it also lowers the seed variance of SoftCons ($\pm$\AIndscStd{}$\rightarrow\pm$\AEquiscStd{}) and HardCons ($\pm$\AIndhcStd{}$\rightarrow\pm$\AEquihcStd{}). The remaining soft inconsistency comes only from reversible gold pairs that the model labels \textsc{neg} in both directions, which the official scorer counts as inconsistent (Section~\ref{sec:analysis}). The gain is not just better consistency bookkeeping: W-F1 also rises, because combining two views of the same pair averages out direction-specific noise, much like test-time augmentation.
+
+\paragraph{Effect of training changes.} Pair training (A$\rightarrow$B, both with equivariant decoding) raises the mean W-F1 from \AEquiwf{} to \BEquiwf{}, but with higher seed variance ($\pm$\BEquiwfStd{}). Its benefit is largest in the ensemble (\AEquiwfEns{}$\rightarrow$\BEquiwfEns{} W-F1, \AEquihcEns{}$\rightarrow$\BEquihcEns{} HardCons), and its \textsc{neg} F1 is markedly higher (Table~\ref{tab:perclass}). Adding the consistency loss (C) \emph{lowers} W-F1 to \CEquiwf{} and HardCons to \CEquihc{}. Adding feature fusion on top (D) lowers them further, to \CEquiwf{}$\rightarrow$\DEquiwf{} W-F1 and \DEquihc{} HardCons, below even A. The same ordering holds on the validation split, so this is not an artifact of the dev set. Section~\ref{sec:analysis} analyses both negative results.
+
+\paragraph{Leaderboard.} Our official test submission is the B ensemble with equivariant decoding. Its scores are W-F1 \LBwf{}, SoftCons \LBsc{}, HardCons \LBhc{} (rank \LBrank{}). The evaluation phase runs from 10 to 31 January 2027, so these values are filled in automatically from \texttt{results/leaderboard.json} once the leaderboard is published.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{../results/figures/systems_dev.pdf}
+\caption{Dev W-F1 and HardCons (mean over 3 seeds; error bars show the std) for the baselines, system A with independent decoding, and systems B--D with equivariant decoding. B is our submitted system.}
+\label{fig:systems}
+\end{figure}
+
+\section{Analysis and Discussion}\label{sec:analysis}
+\paragraph{Where the main system fails.} On dev, the B ensemble makes \NErrors{} errors out of 660 instances. Table~\ref{tab:errtypes} sorts them into categories. Errors in the \emph{direction} of entailment are almost gone: only \ErrFlip{} instances (a single pair, \emph{Saudis}/\emph{Saudi Women}, where the gold label itself is debatable) confuse \textsc{fe} with \textsc{be}. The main error modes are elsewhere. (i) \textbf{Equivalence vs.\ entailment} (\ErrEqDir{} errors): near-paraphrases such as \emph{same-sex marriage}/\emph{gay marriage}, \emph{on green grass}/\emph{on a lawn} and \emph{A young boy}/\emph{A youthful male child} are predicted as one-way entailment, often with confidence above 0.99. (ii) \textbf{Related pairs predicted \textsc{neg}} (\ErrNegPred{}): \emph{stroke}/\emph{health problem} and \emph{of some runway}/\emph{from the airport} require world knowledge or tolerance of prepositions. (iii) \textbf{\textsc{neg} pairs predicted as entailment} (\ErrNegGold{}): \emph{a pony}/\emph{a brown horse} and \emph{A red double decker bus}/\emph{A white bus} share a head noun, but their modifiers conflict or the taxonomy is subtle. In other words, the system learned the direction of entailment well, while the hard part of this dataset is the boundary between equivalence, entailment and non-entailment. The confusion matrix (Figure~\ref{fig:confusion}) shows the same picture: \textsc{eq} and \textsc{neg} are the weakest classes, and \textsc{fe}/\textsc{be} are almost never swapped.
+
+\paragraph{Lexical overlap and length.} Table~\ref{tab:overlap} groups accuracy by content-word Jaccard overlap. Both systems are weakest at zero overlap (64\% accuracy for B), where every decision rests on lexical semantics. B is better than A in every bin, and its gain is largest at high overlap, where the gold label often depends on a single modifier. Compared with A, B fixes \NFixed{} dev instances and breaks \NBroken{}.
+
+\paragraph{Calibration.} The ensemble is over-confident. 85 of its \NErrors{} errors have a joint confidence above 0.9, and accuracy in that confidence bin is 82\% (see \texttt{report.json} in \texttt{results/error\_analysis}), so confidence-based abstention or recalibration would be a cheap improvement.
+
+\paragraph{Why the consistency loss hurt.} With $\lambda=1$, the KL term dominates early training. It is easy to minimise by making both directions uncertain in the same way, which slows fitting of the cross-entropy objective: C's final training loss stays around 0.7, against 0.45 for B, and its mean maximum probability on dev drops from 0.82 to 0.73. Since equivariant decoding already enforces consistency at inference, the regulariser adds an optimisation burden without a matching benefit. A smaller $\lambda$ or a longer schedule might help, but we did not tune $\lambda$ because no development data was available for it beyond our validation split.
+
+\paragraph{Why feature fusion hurt.} D predicts \textsc{neg} for 191 dev instances, against 106 in the gold data. Several of our features (low overlap, disjoint prepositions, number mismatch) correlate with \textsc{neg} on train. Because the feature MLP uses the larger head learning rate, the classifier relies on these shortcuts before the encoder adapts, and true entailments that trigger a mismatch feature are then pushed to \textsc{neg}. D labels 72 dev instances as \textsc{neg} that B gets right, for example \emph{Six killed}/\emph{One dead} (number mismatch), \emph{in an overgrown green grassy field}/\emph{through green grass} (preposition mismatch) and \emph{A biker}/\emph{A person}. The same features alone reach only \LexWf{} W-F1 as a logistic-regression baseline. This suggests that the encoder already captures most of what they contain, and that the explicit copy mainly adds a bias.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.62\columnwidth]{../results/figures/confusion_main.pdf}
+\caption{Dev confusion matrix of the submitted system (B ensemble, equivariant decoding).}
+\label{fig:confusion}
+\end{figure}
+
+\section{Limitations}\label{sec:limits}
+\paragraph{Encoder choice.} We use a single, mid-sized encoder that is further trained on OntoNotes. Stronger NLI-pretrained encoders (e.g.\ DeBERTa-v3 trained on MNLI) were unavailable in our compute and network environment and would probably raise all scores. The pilot reports 75 W-F1 for DeBERTa-v3-base \citep{apaolaza2026assessing}, on a related but not identical setting.
+\paragraph{The \textsc{neg} reversal assumption.} Treating $\mathrm{rev}(\textsc{neg})=\textsc{neg}$ in training is an assumption we introduce. It is not part of the official label algebra.
+\paragraph{Dataset artifact.} In the released train and development files, every reversible item has its reversed counterpart in the same file, and no \textsc{neg} item does. If the test file follows the same construction, a system could label exactly the unpaired items as \textsc{neg} without reading them. Our system never uses this signal: equivariant decoding scores $(B,A)$ by running the model on the swapped input, whether or not that pair occurs in the file, and no ids or file statistics are used. We report the artifact so that the organisers can assess it.
+\paragraph{Scope.} We evaluate English only, with three seeds, and our development numbers may be optimistic relative to the hidden test set.
+
+\section{Conclusion and Future Work}
+We presented a CPU-only system for DiCo-NLI Track~1. The most effective component was also the simplest: reversal-equivariant decoding, which needs no retraining and makes compatible predictions in both directions a guarantee rather than a hope. Combined with pair training, it reaches \BEquiwfEns{} W-F1 and \BEquihcEns{} HardCons on dev, against \TfidfWf{} / \TfidfHc{} for TF-IDF. Two plausible training-side ideas, a consistency loss and lexical/WordNet feature fusion, made things worse. We traced this to under-fitting and to a shortcut towards \textsc{neg}, respectively. Future work: NLI-pretrained encoders (e.g.\ DeBERTa-v3 trained on MNLI) for intermediate-task transfer; a tuned or annealed consistency weight; calibrated abstention between \textsc{eq} and \textsc{fe}/\textsc{be}; and extending equivariant decoding to the multilingual tracks, where $(A,B)$ and $(B,A)$ may be in different languages.
+
+\section*{Ethics Statement}
+The system is a research prototype for evaluating directional consistency in NLI. The data comes from public captions and news headlines released by the organisers under their terms, and we do not redistribute it. We used no test labels or external NLI data, and we shared no code or predictions with other teams. The encoder inherits the biases of its web and OntoNotes training data. Its predictions should not be used for decisions about people. Training used about 3 CPU-hours per full grid, a small energy footprint.
+
+\section*{Declaration of AI-Tool Use}
+An AI assistant (Claude, Anthropic) was used to help write code, documentation and drafts of this paper. All experiments were run and checked by the author, every number is generated from the released code (\texttt{scripts/make\_paper\_tables.py}), and the author takes full responsibility for the content.
+
+\bibliography{references}
+
+\appendix
+\section{Author Contribution Statement}\label{app:contrib}
+\begin{table}[h]
+\centering\small
+\begin{tabular}{p{0.25\columnwidth}p{0.65\columnwidth}}
+\toprule
+Member & Owned parts \\
+\midrule
+Youssef Fady & All parts: data pipeline and grouped validation split; baselines; RoBERTa cross-encoder; pair training; consistency regulariser; lexical/WordNet feature fusion; equivariant decoding; ablation experiments over 3 seeds; error analysis; test submission. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Hyper-parameters and Reproduction}
+All hyper-parameters are listed in \texttt{src/dico/train.py} (\texttt{DEFAULTS}) and \texttt{configs/}. Running \texttt{bash scripts/reproduce\_all.sh} regenerates every table and figure in this paper on a CPU machine in about 3 hours.
+
+\end{document}
