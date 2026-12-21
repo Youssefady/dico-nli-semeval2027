@@ -1,0 +1,7 @@
+official/
+models/
+results/runs/*/best.pt
+__pycache__/
+*.pyc
+.pytest_cache/
+submission/
