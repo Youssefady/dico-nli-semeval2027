@@ -1,1 +1,144 @@
-x
+{
+  "per_class_f1_main": {
+    "EQ": 0.6606,
+    "FE": 0.8299,
+    "BE": 0.8278,
+    "NEG": 0.5185
+  },
+  "confusion_main": [
+    [
+      108,
+      20,
+      20,
+      26
+    ],
+    [
+      14,
+      161,
+      1,
+      14
+    ],
+    [
+      14,
+      1,
+      161,
+      14
+    ],
+    [
+      17,
+      16,
+      17,
+      56
+    ]
+  ],
+  "per_class_f1_plain": {
+    "EQ": 0.6426,
+    "FE": 0.7873,
+    "BE": 0.7949,
+    "NEG": 0.4468
+  },
+  "confusion_plain": [
+    [
+      107,
+      30,
+      17,
+      20
+    ],
+    [
+      19,
+      161,
+      2,
+      8
+    ],
+    [
+      18,
+      5,
+      155,
+      12
+    ],
+    [
+      15,
+      23,
+      26,
+      42
+    ]
+  ],
+  "error_types_main": {
+    "EQ vs directional": 68,
+    "related predicted NEG": 54,
+    "NEG vs related": 50,
+    "direction flip (FE<->BE)": 2
+  },
+  "n_errors_main": 174,
+  "acc_by_overlap": {
+    "0": {
+      "correct_main": 0.64,
+      "correct_plain": 0.6229,
+      "n": 175
+    },
+    "(0,.34]": {
+      "correct_main": 0.6902,
+      "correct_plain": 0.6576,
+      "n": 184
+    },
+    "(.34,.67]": {
+      "correct_main": 0.811,
+      "correct_plain": 0.7795,
+      "n": 254
+    },
+    "(.67,1]": {
+      "correct_main": 0.8723,
+      "correct_plain": 0.7872,
+      "n": 47
+    }
+  },
+  "acc_by_length": {
+    "1-2": {
+      "correct_main": 0.7836,
+      "correct_plain": 0.7368,
+      "n": 171
+    },
+    "3-4": {
+      "correct_main": 0.7042,
+      "correct_plain": 0.6704,
+      "n": 355
+    },
+    "5+": {
+      "correct_main": 0.7612,
+      "correct_plain": 0.7537,
+      "n": 134
+    }
+  },
+  "plain_inconsistent_pairs": {
+    "inconsistent": 43,
+    "total_reversible_pairs": 277
+  },
+  "acc_by_confidence": [
+    {
+      "conf_main": "(0.0, 0.5]",
+      "mean": "0.6",
+      "size": "20"
+    },
+    {
+      "conf_main": "(0.5, 0.7]",
+      "mean": "0.4429",
+      "size": "70"
+    },
+    {
+      "conf_main": "(0.7, 0.9]",
+      "mean": "0.5385",
+      "size": "91"
+    },
+    {
+      "conf_main": "(0.9, 1.0]",
+      "mean": "0.8225",
+      "size": "479"
+    }
+  ],
+  "fixed_by_main": 44,
+  "broken_by_main": 23,
+  "ensemble_sizes": {
+    "main": 3,
+    "plain": 3
+  }
+}

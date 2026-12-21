@@ -1,0 +1,45 @@
+instance_id,text1,text2,label,pred_plain,pred_main,error_type,conf_main
+dico_phrasis_0000010__en-en__original,Five children,Nine children,BACKWARD_ENTAILMENT,FORWARD_ENTAILMENT,BACKWARD_ENTAILMENT,,0.89087975
+dico_phrasis_0000070__en-en__flipped,for huge democracy rally,for democracy march,FORWARD_ENTAILMENT,NEGATIVE_OTHER,FORWARD_ENTAILMENT,,0.9658881
+dico_phrasis_0000070__en-en__original,for democracy march,for huge democracy rally,BACKWARD_ENTAILMENT,NEGATIVE_OTHER,BACKWARD_ENTAILMENT,,0.9658881
+dico_phrasis_0000190__en-en__flipped,The brownish and white dogs,The tan and white dog,FORWARD_ENTAILMENT,EQUIVALENCE,FORWARD_ENTAILMENT,,0.9109956
+dico_phrasis_0000190__en-en__original,The tan and white dog,The brownish and white dogs,BACKWARD_ENTAILMENT,EQUIVALENCE,BACKWARD_ENTAILMENT,,0.9109956
+dico_phrasis_0000198__en-en__flipped,a chocolate bar,a candy bar,FORWARD_ENTAILMENT,BACKWARD_ENTAILMENT,FORWARD_ENTAILMENT,,0.38064763
+dico_phrasis_0000219__en-en__flipped,around the flat snowy street,across the snow,FORWARD_ENTAILMENT,EQUIVALENCE,FORWARD_ENTAILMENT,,0.91263485
+dico_phrasis_0000219__en-en__original,across the snow,around the flat snowy street,BACKWARD_ENTAILMENT,NEGATIVE_OTHER,BACKWARD_ENTAILMENT,,0.91263485
+dico_phrasis_0000290__en-en__original,return,for return,BACKWARD_ENTAILMENT,EQUIVALENCE,BACKWARD_ENTAILMENT,,0.9989197
+dico_phrasis_0000303__en-en__original,prays,in prayer and song,BACKWARD_ENTAILMENT,EQUIVALENCE,BACKWARD_ENTAILMENT,,0.9022868
+dico_phrasis_0000447__en-en__original,Two people,four people,BACKWARD_ENTAILMENT,FORWARD_ENTAILMENT,BACKWARD_ENTAILMENT,,0.66106254
+dico_phrasis_0000632__en-en__original,with its landing gear,with its landing gears,BACKWARD_ENTAILMENT,EQUIVALENCE,BACKWARD_ENTAILMENT,,0.5308674
+dico_phrasis_0000833__en-en__flipped,holding a baseball,with a baseball,EQUIVALENCE,NEGATIVE_OTHER,EQUIVALENCE,,0.96983886
+dico_phrasis_0000952__en-en__original,as rupee collapse,as rupee crisis,EQUIVALENCE,FORWARD_ENTAILMENT,EQUIVALENCE,,0.4492018
+dico_phrasis_0000982__en-en__flipped,in Belgian bus crash,in Belgian coach crash,EQUIVALENCE,FORWARD_ENTAILMENT,EQUIVALENCE,,0.5598649
+dico_phrasis_0000982__en-en__original,in Belgian coach crash,in Belgian bus crash,EQUIVALENCE,FORWARD_ENTAILMENT,EQUIVALENCE,,0.5598649
+dico_phrasis_0000994__en-en__flipped,May Housing,Housing in May,EQUIVALENCE,BACKWARD_ENTAILMENT,EQUIVALENCE,,0.6611302
+dico_phrasis_0000994__en-en__original,Housing in May,May Housing,EQUIVALENCE,FORWARD_ENTAILMENT,EQUIVALENCE,,0.6611302
+dico_phrasis_0001080__en-en__original,weapons that use toxic chemicals,'s chemical weapons,EQUIVALENCE,FORWARD_ENTAILMENT,EQUIVALENCE,,0.73088014
+dico_phrasis_0001243__en-en__flipped,of grassy field,in a field of green grass,EQUIVALENCE,FORWARD_ENTAILMENT,EQUIVALENCE,,0.62908095
+dico_phrasis_0001243__en-en__original,in a field of green grass,of grassy field,EQUIVALENCE,FORWARD_ENTAILMENT,EQUIVALENCE,,0.629081
+dico_phrasis_0001404__en-en__flipped,13 Iraqi army recruits,23 Iraqi army recruits,BACKWARD_ENTAILMENT,FORWARD_ENTAILMENT,BACKWARD_ENTAILMENT,,0.68130124
+dico_phrasis_0001562__en-en__original,in collapsed Japan tunnel,from Japan tunnel,FORWARD_ENTAILMENT,NEGATIVE_OTHER,FORWARD_ENTAILMENT,,0.5150025
+dico_phrasis_0001590__en-en__flipped,for another term,for seventh term,BACKWARD_ENTAILMENT,NEGATIVE_OTHER,BACKWARD_ENTAILMENT,,0.44722208
+dico_phrasis_0001590__en-en__original,for seventh term,for another term,FORWARD_ENTAILMENT,EQUIVALENCE,FORWARD_ENTAILMENT,,0.44722208
+dico_phrasis_0001871__en-en__flipped,An Apple computer,A white Apple computer,BACKWARD_ENTAILMENT,EQUIVALENCE,BACKWARD_ENTAILMENT,,0.9924294
+dico_phrasis_0001871__en-en__original,A white Apple computer,An Apple computer,FORWARD_ENTAILMENT,EQUIVALENCE,FORWARD_ENTAILMENT,,0.9924293
+dico_phrasis_0001962__en-en__original,to Farrow,against Farrow,NEGATIVE_OTHER,EQUIVALENCE,NEGATIVE_OTHER,,0.9190552
+dico_phrasis_0002092__en-en__original,through the water,through the grass,NEGATIVE_OTHER,BACKWARD_ENTAILMENT,NEGATIVE_OTHER,,0.5315088
+dico_phrasis_0002141__en-en__original,in a sunlit forest,on a beach,NEGATIVE_OTHER,FORWARD_ENTAILMENT,NEGATIVE_OTHER,,0.89213485
+dico_phrasis_0002510__en-en__original,as Manager,Ferguson,NEGATIVE_OTHER,FORWARD_ENTAILMENT,NEGATIVE_OTHER,,0.8040009
+dico_phrasis_0002527__en-en__original,rabbi and Israeli kingmaker,kingmaker of Israeli politics,NEGATIVE_OTHER,FORWARD_ENTAILMENT,NEGATIVE_OTHER,,0.86967045
+dico_phrasis_0002560__en-en__original,Two young children,Two small children,NEGATIVE_OTHER,BACKWARD_ENTAILMENT,NEGATIVE_OTHER,,0.43530577
+dico_phrasis_0002750__en-en__original,round up,arrest,NEGATIVE_OTHER,FORWARD_ENTAILMENT,NEGATIVE_OTHER,,0.9355246
+dico_phrasis_0002844__en-en__original,Northwest China,in China,NEGATIVE_OTHER,FORWARD_ENTAILMENT,NEGATIVE_OTHER,,0.86378974
+dico_phrasis_0002943__en-en__original,in first talks,first nuclear talks,NEGATIVE_OTHER,BACKWARD_ENTAILMENT,NEGATIVE_OTHER,,0.837402
+dico_phrasis_0002986__en-en__original,as Mandela,for Mandela,NEGATIVE_OTHER,EQUIVALENCE,NEGATIVE_OTHER,,0.6678734
+dico_phrasis_0003187__en-en__original,A man,A child,NEGATIVE_OTHER,BACKWARD_ENTAILMENT,NEGATIVE_OTHER,,0.9685918
+dico_phrasis_0003200__en-en__original,in a top hat,with a top hat,NEGATIVE_OTHER,FORWARD_ENTAILMENT,NEGATIVE_OTHER,,0.7259269
+dico_phrasis_0003250__en-en__original,A dining table,A wooden table,NEGATIVE_OTHER,BACKWARD_ENTAILMENT,NEGATIVE_OTHER,,0.98264664
+dico_phrasis_0003251__en-en__original,"with candles , wine , and a teapot","with candles , wine , and a purple plastic bowl",NEGATIVE_OTHER,BACKWARD_ENTAILMENT,NEGATIVE_OTHER,,0.55468214
+dico_phrasis_0003254__en-en__original,a creek,in a river,NEGATIVE_OTHER,BACKWARD_ENTAILMENT,NEGATIVE_OTHER,,0.8651423
+dico_phrasis_0003267__en-en__original,near water and a big ship,with water and a barge,NEGATIVE_OTHER,BACKWARD_ENTAILMENT,NEGATIVE_OTHER,,0.92479825
+dico_phrasis_0003290__en-en__original,A white bicycle,Old style bicycle,NEGATIVE_OTHER,BACKWARD_ENTAILMENT,NEGATIVE_OTHER,,0.9774177
