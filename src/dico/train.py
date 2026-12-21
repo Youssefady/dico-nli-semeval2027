@@ -29,6 +29,16 @@ from transformers import AutoModel, AutoTokenizer, get_linear_schedule_with_warm
 from .data import L2I, LABELS, REV_PERM, REVERSE, grouped_holdout, load_split
 from .features import featurize
 
+def _device():
+    """Device from env DICO_DEVICE: "cpu" (default, used for all reported results), "cuda" or "auto"."""
+    want = os.environ.get("DICO_DEVICE", "cpu").lower()
+    if want == "auto":
+        want = "cuda" if torch.cuda.is_available() else "cpu"
+    return torch.device(want)
+
+
+DEVICE = _device()
+
 DEFAULTS = dict(model="models/spacy-roberta-base", lr=3e-5, head_lr=1e-3, batch_size=16, epochs=5,
                 max_len=48, warmup=0.1, weight_decay=0.01, pair_training=False, cons_weight=0.0,
                 use_feats=False, val_frac=0.15, split_seed=13, track=1, threads=2, train_on="train_sub")
@@ -80,7 +90,9 @@ class Encoder:
             import pandas as pd
             f = featurize(pd.DataFrame({"text1": list(a), "text2": list(b)}))
             feats = torch.tensor((f - self.mu) / self.sd, dtype=torch.float32)
-        return enc["input_ids"], enc["attention_mask"], feats
+        if feats is not None:
+            feats = feats.to(DEVICE)
+        return enc["input_ids"].to(DEVICE), enc["attention_mask"].to(DEVICE), feats
 
 
 def build_units(df, pair_training: bool):
@@ -107,7 +119,7 @@ def predict_probs(model, encoder, df, bs=64):
         for i in range(0, len(df), bs):
             a, b = df[a_col].iloc[i:i + bs], df[b_col].iloc[i:i + bs]
             ids, m, f = encoder(a, b)
-            ps.append(F.softmax(model(ids, m, f), -1).numpy())
+            ps.append(F.softmax(model(ids, m, f), -1).float().cpu().numpy())
         outs.append(np.concatenate(ps))
     return outs[0], outs[1]
 
@@ -159,7 +171,8 @@ def main():
     if cfg["use_feats"]:
         encoder.fit_feats(list(train_df["text1"]), list(train_df["text2"]))
         n_feats = len(encoder.mu)
-    model = CrossEncoder(cfg["model"], n_feats)
+    model = CrossEncoder(cfg["model"], n_feats).to(DEVICE)
+    print(f"[train] device = {DEVICE}", flush=True)
 
     units = build_units(train_df, cfg["pair_training"])
     steps_per_epoch = math.ceil(len(units) / cfg["batch_size"])
@@ -170,7 +183,7 @@ def main():
                              {"params": other, "lr": cfg["head_lr"]}], weight_decay=cfg["weight_decay"])
     sched = get_linear_schedule_with_warmup(opt, int(cfg["warmup"] * total), total)
     rng = random.Random(args.seed)
-    rev_idx = torch.tensor(REV_PERM)
+    rev_idx = torch.tensor(REV_PERM, device=DEVICE)
 
     best, log = -1.0, []
     t0 = time.time()
@@ -181,9 +194,9 @@ def main():
         for s in range(steps_per_epoch):
             batch = units[s * cfg["batch_size"]:(s + 1) * cfg["batch_size"]]
             a, b, y = zip(*batch)
-            y = torch.tensor([L2I[l] for l in y])
+            y = torch.tensor([L2I[l] for l in y], device=DEVICE)
             if cfg["pair_training"]:
-                yr = torch.tensor([L2I[REVERSE[LABELS[i]]] for i in y.tolist()])
+                yr = torch.tensor([L2I[REVERSE[LABELS[i]]] for i in y.tolist()], device=DEVICE)
                 ids, m, f = encoder(list(a) + list(b), list(b) + list(a))
                 logits = model(ids, m, f)
                 la, lb = logits[: len(a)], logits[len(a):]
@@ -212,7 +225,7 @@ def main():
         if sel > best:
             best = sel
             torch.save(model.state_dict(), out / "best.pt")
-    model.load_state_dict(torch.load(out / "best.pt"))
+    model.load_state_dict(torch.load(out / "best.pt", map_location=DEVICE))
     for name, df in [("val", val), ("dev", dev)]:
         p_ab, p_ba = predict_probs(model, encoder, df)
         np.savez(out / f"probs_{name}.npz", p_ab=p_ab, p_ba=p_ba, instance_id=df["instance_id"].values)

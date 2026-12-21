@@ -5,7 +5,7 @@ Ensembles the given run directories (each must contain best.pt + config.json) by
 averaging probabilities, then applies reversal-equivariant decoding.
 
 Usage:
-  python -m dico.predict --runs results/runs/D_full_s13 results/runs/D_full_s42 results/runs/D_full_s2027 \
+  python -m dico.predict --runs results/final/B_pair_s13 results/final/B_pair_s42 results/final/B_pair_s2027 \
       --input path/to/test_participant_unlabeled.csv --output submission/predictions.csv
 """
 from __future__ import annotations
@@ -19,7 +19,7 @@ import torch
 from transformers import AutoTokenizer
 
 from .data import load_unlabeled, write_predictions
-from .train import CrossEncoder, Encoder, decode, predict_probs
+from .train import DEVICE, CrossEncoder, Encoder, decode, predict_probs
 
 
 def run_probs(run_dir: Path, df):
@@ -33,8 +33,8 @@ def run_probs(run_dir: Path, df):
         stats = (z["mu"], z["sd"])
         n_feats = len(z["mu"])
     enc = Encoder(tok, cfg["max_len"], cfg["use_feats"], stats)
-    model = CrossEncoder(cfg["model"], n_feats)
-    model.load_state_dict(torch.load(run_dir / "best.pt", map_location="cpu"))
+    model = CrossEncoder(cfg["model"], n_feats).to(DEVICE)
+    model.load_state_dict(torch.load(run_dir / "best.pt", map_location=DEVICE))
     return predict_probs(model, enc, df)
 
 
