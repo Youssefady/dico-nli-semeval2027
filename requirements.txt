@@ -1,0 +1,18 @@
+# Python 3.13 (tested with 3.13.18). Install torch first (CPU wheel), see README.
+torch==2.15.0
+transformers==5.27.1
+tokenizers==0.23.3
+safetensors==0.8.0
+numpy==2.5.3
+pandas==3.0.5
+scikit-learn==1.9.1
+scipy==1.18.1
+nltk==3.10.4
+spacy==3.8.21
+spacy-curated-transformers==0.3.1
+curated-transformers==0.1.1
+curated-tokenizers==0.0.10
+pytest==9.1.1
+matplotlib==3.11.2
+# RoBERTa-base encoder source (spaCy pipeline wheel from GitHub releases, ~460 MB)
+en_core_web_trf @ https://github.com/explosion/spacy-models/releases/download/en_core_web_trf-3.8.0/en_core_web_trf-3.8.0-py3-none-any.whl

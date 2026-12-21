@@ -1,0 +1,10 @@
+name: dico-nli
+channels:
+  - conda-forge
+dependencies:
+  - python=3.13
+  - pip
+  - git
+  - pip:
+      - --extra-index-url https://download.pytorch.org/whl/cpu
+      - -r requirements.txt
