@@ -84,6 +84,14 @@ Tested on Ubuntu 24.04 (x86-64), Python **3.13.18**, CPU only (2 cores, 8 GB RAM
 Total runtime is about **3 hours on 2 CPU cores**. Most of that is the 12 training runs, about 12–15 min each.
 More cores make it faster. If a CUDA GPU is visible, PyTorch does not use it: the code runs on CPU unless modified.
 
+### 4.0 Fastest route: Google Colab
+
+Open `DiCo_NLI_Colab.ipynb` in Colab
+(<https://colab.research.google.com/github/Youssefady/dico-nli-semeval2027/blob/main/DiCo_NLI_Colab.ipynb>).
+Choose a T4 GPU runtime, then Runtime → Run all. On a GPU the submitted system (3 seeds) trains in a few minutes.
+GPU runs are selected with `DICO_DEVICE=auto` (or `cuda`). The default is `cpu`, the setting that produced the paper's numbers.
+GPU arithmetic differs slightly, so scores can move by about ±1 point.
+
 ### 4.1 Environment
 
 **Option A: venv (recommended)**
