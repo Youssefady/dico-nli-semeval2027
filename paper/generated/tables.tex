@@ -1,0 +1,90 @@
+\begin{table*}[t]
+\centering\small
+\begin{tabular}{lcccc}
+\toprule
+System (decoding) & W-F1 & SoftCons & HardCons & Ens.\ W-F1 / HardCons \\
+\midrule
+Majority class & 12.9 & 0.0 & 0.0 & -- \\
+TF-IDF + LR & 52.7 & 84.1 & 55.6 & -- \\
+Lexical/WordNet + LR & 55.2 & 86.6 & 58.8 & -- \\
+\midrule
+A: Cross-encoder (ind.) & 68.2\,$\pm$\,0.4 & 80.9\,$\pm$\,3.0 & 70.3\,$\pm$\,2.0 & 69.7 / 73.3 \\
+A: Cross-encoder (equi.) & 70.6\,$\pm$\,0.8 & 90.9\,$\pm$\,1.2 & 76.4\,$\pm$\,0.5 & 69.6 / 76.5 \\
+B: A + pair training (ind.) & 70.1\,$\pm$\,1.9 & 78.8\,$\pm$\,1.5 & 69.4\,$\pm$\,0.9 & 71.4 / 70.8 \\
+B: A + pair training (equi.) & 72.0\,$\pm$\,1.7 & 89.5\,$\pm$\,0.5 & 76.1\,$\pm$\,1.0 & 73.5 / 77.6 \\
+C: B + consistency loss (ind.) & 66.6\,$\pm$\,2.6 & 75.6\,$\pm$\,3.2 & 64.9\,$\pm$\,3.4 & 67.5 / 66.4 \\
+C: B + consistency loss (equi.) & 67.5\,$\pm$\,1.6 & 87.2\,$\pm$\,0.7 & 71.2\,$\pm$\,1.9 & 67.4 / 71.5 \\
+D: C + lexical/WordNet fusion (ind.) & 62.7\,$\pm$\,0.9 & 68.5\,$\pm$\,0.7 & 58.2\,$\pm$\,1.2 & 63.0 / 59.2 \\
+D: C + lexical/WordNet fusion (equi.) & 63.6\,$\pm$\,0.5 & 77.0\,$\pm$\,1.0 & 62.8\,$\pm$\,0.6 & 64.1 / 63.2 \\
+\bottomrule
+\end{tabular}
+\caption{Official-scorer results on the official Track~1 (English) development set (660 instances, 277 reversible pairs). Neural rows: mean\,$\pm$\,std over 3 seeds (13, 42, 2027); last column: probability-averaged 3-seed ensemble. ind.\ = independent argmax; equi.\ = reversal-equivariant decoding.}
+\label{tab:main}
+\end{table*}
+
+\begin{table}[t]
+\centering\small
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lccc}
+\toprule
+System & W-F1 & SoftCons & HardCons \\
+\midrule
+A: Cross-encoder (ind.) & 72.0\,$\pm$\,0.5 & 82.5\,$\pm$\,0.9 & 73.1\,$\pm$\,0.2 \\
+A: Cross-encoder (equi.) & 73.6\,$\pm$\,0.8 & 94.8\,$\pm$\,1.0 & 79.8\,$\pm$\,1.5 \\
+B: A + pair training (ind.) & 71.7\,$\pm$\,1.8 & 79.8\,$\pm$\,2.6 & 70.2\,$\pm$\,2.1 \\
+B: A + pair training (equi.) & 73.5\,$\pm$\,1.4 & 92.1\,$\pm$\,1.0 & 77.1\,$\pm$\,0.9 \\
+C: B + consistency loss (ind.) & 68.2\,$\pm$\,1.2 & 79.6\,$\pm$\,3.1 & 67.7\,$\pm$\,1.8 \\
+C: B + consistency loss (equi.) & 69.4\,$\pm$\,1.1 & 89.6\,$\pm$\,1.0 & 72.9\,$\pm$\,1.3 \\
+D: C + lexical/WordNet fusion (ind.) & 65.7\,$\pm$\,1.6 & 72.6\,$\pm$\,1.9 & 62.0\,$\pm$\,2.4 \\
+D: C + lexical/WordNet fusion (equi.) & 66.3\,$\pm$\,0.9 & 80.0\,$\pm$\,1.9 & 66.2\,$\pm$\,1.2 \\
+\bottomrule
+\end{tabular}}
+\caption{Internal validation split (15\% of training source pairs, grouped by \texttt{pair\_id}) used for epoch selection; mean\,$\pm$\,std over 3 seeds.}
+\label{tab:val}
+\end{table}
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{lcccc}
+\toprule
+System & EQ & FE & BE & NEG \\
+\midrule
+A (ind., ens.) & 64.3 & 78.7 & 79.5 & 44.7 \\
+B (equi., ens.) & 66.1 & 83.0 & 82.8 & 51.8 \\
+\bottomrule
+\end{tabular}
+\caption{Per-class F1 on dev (seed ensembles).}
+\label{tab:perclass}
+\end{table}
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{lrr}
+\toprule
+Error type (system B) & Count & \% of errors \\
+\midrule
+EQ vs directional & 68 & 39.1 \\
+related predicted NEG & 54 & 31.0 \\
+NEG vs related & 50 & 28.7 \\
+direction flip (FE$\leftrightarrow$BE) & 2 & 1.1 \\
+\bottomrule
+\end{tabular}
+\caption{Error categories of the main system on dev.}
+\label{tab:errtypes}
+\end{table}
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{lrcc}
+\toprule
+Content-word Jaccard & $n$ & Acc.\ A & Acc.\ B \\
+\midrule
+0 & 175 & 62.3 & 64.0 \\
+(0,.34] & 184 & 65.8 & 69.0 \\
+(.34,.67] & 254 & 78.0 & 81.1 \\
+(.67,1] & 47 & 78.7 & 87.2 \\
+\bottomrule
+\end{tabular}
+\caption{Dev accuracy by lexical overlap between the two phrases.}
+\label{tab:overlap}
+\end{table}
