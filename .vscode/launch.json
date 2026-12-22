@@ -1,0 +1,11 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {"name": "1. Setup (data, WordNet, encoder)", "type": "debugpy", "request": "launch", "program": "${workspaceFolder}/run_project.py", "args": ["setup"], "console": "integratedTerminal"},
+    {"name": "2. Baselines", "type": "debugpy", "request": "launch", "program": "${workspaceFolder}/run_project.py", "args": ["baselines"], "console": "integratedTerminal"},
+    {"name": "3. Score saved predictions (paper numbers)", "type": "debugpy", "request": "launch", "program": "${workspaceFolder}/run_project.py", "args": ["score"], "console": "integratedTerminal"},
+    {"name": "4. Train submitted system B (3 seeds)", "type": "debugpy", "request": "launch", "program": "${workspaceFolder}/run_project.py", "args": ["train"], "console": "integratedTerminal"},
+    {"name": "5. Demo", "type": "debugpy", "request": "launch", "program": "${workspaceFolder}/run_project.py", "args": ["demo"], "console": "integratedTerminal"},
+    {"name": "6. Full reproduction (all ablations)", "type": "debugpy", "request": "launch", "program": "${workspaceFolder}/run_project.py", "args": ["full"], "console": "integratedTerminal"}
+  ]
+}
