@@ -92,6 +92,23 @@ Choose a T4 GPU runtime, then Runtime → Run all. On a GPU the submitted system
 GPU runs are selected with `DICO_DEVICE=auto` (or `cuda`). The default is `cpu`, the setting that produced the paper's numbers.
 GPU arithmetic differs slightly, so scores can move by about ±1 point.
 
+### 4.0b VS Code / your own computer (Windows, macOS, Linux)
+
+Requires Python 3.10–3.13 and Git. In VS Code: File → Open Folder → this project, then Terminal → New Terminal:
+
+```bash
+python -m venv .venv
+# Windows:  .venv\Scripts\activate        macOS/Linux:  source .venv/bin/activate
+pip install torch --index-url https://download.pytorch.org/whl/cpu
+pip install -r requirements-local.txt
+python run_project.py setup      # once: data, scorer, WordNet, encoder
+python run_project.py score      # official scores of the saved predictions (paper numbers)
+python run_project.py demo       # live demo (trains one model first, ~15 min on CPU)
+python run_project.py train      # submitted system, 3 seeds, then its official scores
+```
+
+You can also start every step from VS Code's Run and Debug panel (`.vscode/launch.json`).
+
 ### 4.1 Environment
 
 **Option A: venv (recommended)**

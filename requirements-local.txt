@@ -1,0 +1,15 @@
+# Flexible versions for your own computer (Python 3.10-3.13). Exact tested versions: requirements.txt
+torch>=2.2
+transformers>=4.44
+tokenizers>=0.19
+safetensors
+numpy
+pandas
+scikit-learn
+scipy
+nltk
+matplotlib
+pytest
+spacy>=3.8,<3.9
+spacy-curated-transformers>=0.3,<0.4
+en_core_web_trf @ https://github.com/explosion/spacy-models/releases/download/en_core_web_trf-3.8.0/en_core_web_trf-3.8.0-py3-none-any.whl
